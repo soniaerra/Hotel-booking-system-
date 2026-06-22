@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Booking System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Hotel Booking Form</h2>
+
+    <input type="text" id="name" placeholder="Enter Your Name">
+
+    <select id="roomType">
+        <option value="Single">Single Room</option>
+        <option value="Double">Double Room</option>
+        <option value="Suite">Suite</option>
+    </select>
+
+    <input type="date" id="checkIn">
+    <input type="date" id="checkOut">
+
+    <button onclick="bookRoom()">Book Now</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function bookRoom() {
+    let name = document.getElementById("name").value;
+    let roomType = document.getElementById("roomType").value;
+    let checkIn = document.getElementById("checkIn").value;
+    let checkOut = document.getElementById("checkOut").value;
+
+    if(name === "" || checkIn === "" || checkOut === "") {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    document.getElementById("result").innerHTML = `
+        <h3>Booking Confirmed!</h3>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Room Type:</strong> ${roomType}</p>
+        <p><strong>Check-In:</strong> ${checkIn}</p>
+        <p><strong>Check-Out:</strong> ${checkOut}</p>
+    `;
+}
+</script>
+
+</body>
+</html>
